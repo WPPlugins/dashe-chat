@@ -1,6 +1,7 @@
 <?php
 /** Explicitly authorized, versioned SEO connector. No public widget key grants access. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+require_once __DIR__ . '/host-security.php';
 
 function dashe_seo_config() { return (array) get_option( 'dashe_seo_connection', array() ); }
 function dashe_seo_error( $message, $status = 400 ) { return new WP_Error( 'dashe_seo', $message, array( 'status' => $status ) ); }
@@ -11,9 +12,12 @@ add_action( 'admin_menu', 'dashe_seo_admin_menu' );
 function dashe_seo_admin() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	$c = dashe_seo_config();
+	$security = dashe_seo_host_security();
 	?>
 	<div class="wrap"><h1>Dashe SEO</h1>
 	<p>Connect this website to your Dashe workspace to manage approved SEO fields and publish articles. Chat settings remain independent.</p>
+	<div class="notice notice-<?php echo 'passed' === $security['status'] ? 'info' : 'warning'; ?>"><p><strong>PHP host check: <?php echo esc_html( $security['status'] ); ?></strong> — <?php echo esc_html( $security['message'] ); ?> <a href="https://www.php.net/archive/2026.php">PHP security guidance</a></p></div>
+	<p>Dashe receives PHP and WordPress versions, operating-system family, session-upload status and cURL Brotli support/version during authenticated connection and security checks. It does not receive phpinfo, environment secrets or the full server configuration.</p>
 	<p>Dashe receives public page content, metadata, selected author/category names and publication receipts. Content may be processed by your workspace's configured AI and search-data providers. <a href="https://www.getdashe.com/privacy">Privacy</a> · <a href="https://www.getdashe.com/terms">Service terms</a></p>
 	<?php // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Display-only allowlisted status; no settings change.
 	if ( isset( $_GET['dashe_seo_status'] ) ) : ?>
@@ -148,6 +152,8 @@ function dashe_seo_lock_post( $id, $sqlite ) {
 }
 function dashe_seo_transaction( $input, $callback ) {
 	global $wpdb;
+	$security = dashe_seo_host_security();
+	if ( 'passed' !== $security['status'] ) { return dashe_seo_error( $security['message'], 409 ); }
 	$id = isset( $input['operationId'] ) ? $input['operationId'] : '';
 	if ( ! preg_match( '/^[a-f0-9-]{36}$/D', $id ) ) { return dashe_seo_error( 'Invalid operation ID.' ); }
 	$key = 'dashe_seo_receipt_' . $id; $digest = hash( 'sha256', wp_json_encode( $input ) );
@@ -202,7 +208,7 @@ function dashe_seo_exchange( $request ) {
 		$authors = array(); foreach ( get_users( array( 'capability' => 'publish_posts', 'number' => 100 ) ) as $u ) { $authors[] = array( 'id' => $u->ID, 'name' => $u->display_name ); }
 		$categories = array(); foreach ( get_categories( array( 'hide_empty' => false, 'number' => 100 ) ) as $cat ) { $categories[] = array( 'id' => $cat->term_id, 'name' => $cat->name ); }
 		$media = array(); foreach ( $c['approved_media'] ?? array() as $id ) { if ( wp_attachment_is_image( $id ) && 'image/svg+xml' !== get_post_mime_type( $id ) ) { $media[] = array( 'id' => (int) $id, 'title' => get_the_title( $id ), 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ), 'url' => wp_get_attachment_image_url( $id, 'large' ) ); } }
-		return array( 'protocol' => 1, 'version' => DASHE_CHAT_VERSION, 'url' => trailingslashit( home_url() ), 'challenge' => sanitize_text_field( $in['challenge'] ), 'metadata' => ! empty( $c['metadata'] ) && ! in_array( dashe_seo_adapter(), array( 'unsupported', 'setup_required' ), true ), 'content' => ! empty( $c['content'] ), 'publish' => ! empty( $c['publish'] ) && ! in_array( dashe_seo_adapter(), array( 'unsupported', 'setup_required' ), true ), 'adapter' => dashe_seo_adapter(), 'editor' => 'gutenberg-classic', 'authors' => $authors, 'categories' => $categories, 'media' => $media );
+		return array( 'security' => dashe_seo_host_report(), 'protocol' => 1, 'version' => DASHE_CHAT_VERSION, 'url' => trailingslashit( home_url() ), 'challenge' => sanitize_text_field( $in['challenge'] ), 'metadata' => ! empty( $c['metadata'] ) && ! in_array( dashe_seo_adapter(), array( 'unsupported', 'setup_required' ), true ), 'content' => ! empty( $c['content'] ), 'publish' => ! empty( $c['publish'] ) && ! in_array( dashe_seo_adapter(), array( 'unsupported', 'setup_required' ), true ), 'adapter' => dashe_seo_adapter(), 'editor' => 'gutenberg-classic', 'authors' => $authors, 'categories' => $categories, 'media' => $media );
 	}
 	if ( 'inventory' === $action ) {
 		$page = max( 1, min( 20, (int) ( $in['page'] ?? 1 ) ) );

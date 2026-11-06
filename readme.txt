@@ -4,7 +4,7 @@ Tags: live chat, customer support, appointment booking
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,11 @@ site, but never deletes hosted Dashe records or cancels billing.
 
 == Changelog ==
 
+= 1.1.1 =
+* Add authenticated PHP host checks, host-update guidance, and a local gate that pauses SEO writes when runtime requirements are unmet. Chat and monitoring stay available.
+* Disclose the limited PHP/WordPress version and security-configuration fields shared with Dashe.
+
+
 = 1.1.0 =
 * Optional, explicitly authorized SEO connector with conditional metadata edits, article publishing and operation receipts. Existing chat installations stay unchanged; SEO stays off until connected.
 
@@ -139,3 +144,7 @@ SEO is off by default and independent of chat. Connect through Settings > Dashe 
 When enabled, public page content and metadata, selected WordPress author/category names, approved image titles/alt text/URLs and publication receipts are exchanged over HTTPS with https://www.getdashe.com/. The configured AI provider (OpenAI or Anthropic) processes public content and approved business facts for editorial work. DataForSEO supplies search/AI observations; optional Google Search Console authorization supplies first-party performance data. No private customer conversations are sent by this connector. See https://www.getdashe.com/privacy and https://www.getdashe.com/terms before enabling. The hosted service requires an active plan and provider configuration. Rankings are not guaranteed.
 
 Changes to URLs, indexing rules, checkout, prices, inventory, legal pages and theme files are excluded. Unsupported page-builder bodies are protected. Each write checks the current page fingerprint and records an idempotent receipt. An edit made outside Dashe may require review instead of automatic rollback.
+
+== PHP host security ==
+
+SEO editing and publishing require a supported PHP branch meeting Dashe’s documented patch requirements. Dashe checks PHP/WordPress versions, OS family, server-level session upload progress, and cURL Brotli support/version over the authenticated SEO connection. No phpinfo or environment secrets are sent. Checks run at connection, on scans and before writes. Old or unverified hosts keep chat and monitoring but cannot receive SEO writes. These checks do not replace host patching or a security audit; vendor backports cannot be automatically verified. See https://www.getdashe.com/privacy and https://www.php.net/archive/2026.php .
