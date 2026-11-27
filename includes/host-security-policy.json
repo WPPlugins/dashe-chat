@@ -1,15 +1,16 @@
 {
-  "id": "php-2026-11-06",
+  "id": "php-2026-11-25",
   "advisory": "https://www.php.net/archive/2026.php",
   "branches": {
-    "8.2": { "minimum": 35, "expires": "2027-01-01" },
-    "8.3": { "minimum": 36, "expires": "2028-01-01" },
-    "8.4": { "minimum": 27, "expires": "2029-01-01" },
-    "8.5": { "minimum": 12, "expires": "2030-01-01" }
+    "8.2": { "minimum": 36, "expires": "2027-01-01" },
+    "8.3": { "minimum": 37, "expires": "2028-01-01" },
+    "8.4": { "minimum": 28, "expires": "2029-01-01" },
+    "8.5": { "minimum": 13, "expires": "2030-01-01" },
+    "8.6": { "minimum": 0, "expires": "2031-01-01" }
   },
   "messages": {
     "unverified": "Host security could not be verified. Update Dashe Chat to 1.1.1 or later, then recheck the WordPress host. Website writes are paused; monitoring and chat remain available.",
-    "php_update": "Ask your host to install supported PHP 8.2.35, 8.3.36, 8.4.27 or 8.5.12 or a later stable patch in that branch. Older releases and vendor backports cannot be verified by this check; website writes remain paused.",
+    "php_update": "Ask your host to install supported PHP 8.2.36, 8.3.37, 8.4.28, 8.5.13 or 8.6.0 or a later stable patch in that branch. Older releases and vendor backports cannot be verified by this check; website writes remain paused.",
     "session_update": "Ask your host to set session.upload_progress.enabled=0 in the server PHP configuration and restart PHP workers. Dashe requires this precaution for the October session advisory because it cannot verify how other plugins change serializers.",
     "brotli_update": "Ask your host to update the Windows PHP package and cURL Brotli library to 1.2.1 or later. The installed Brotli build could not be verified as patched.",
     "passed": "The reported PHP runtime meets Dashe's checked patch requirements. This is a version and configuration check, not a full security audit."

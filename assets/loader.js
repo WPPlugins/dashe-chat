@@ -16,7 +16,7 @@
     widget.async = true;
     widget.setAttribute('data-dashe-key', key);
     widget.setAttribute('data-dashe-remember-visitors', config.getAttribute('data-dashe-wp-remember') === 'true' ? 'true' : 'false');
-    widget.setAttribute('data-dashe-wordpress', '1.1.1');
+    widget.setAttribute('data-dashe-wordpress', '1.1.2');
     widget.addEventListener('error', function () {
       widget.remove();
       loaded = false;

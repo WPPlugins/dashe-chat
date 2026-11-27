@@ -3,7 +3,7 @@
  * Plugin Name: Dashe Chat
  * Plugin URI: https://www.getdashe.com/install
  * Description: Add Dashe live chat, AI assistance and appointment booking to your website using your existing Dashe workspace.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Dashe
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DASHE_CHAT_VERSION', '1.1.1' );
+define( 'DASHE_CHAT_VERSION', '1.1.2' );
 
 /** Read per-site options without creating records or contacting Dashe. */
 function dashe_chat_options() {

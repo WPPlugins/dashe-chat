@@ -2,9 +2,9 @@
 Contributors: getdashe
 Tags: live chat, customer support, appointment booking
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,12 @@ site, but never deletes hosted Dashe records or cancels billing.
 
 == Changelog ==
 
+= 1.1.2 =
+* Verify compatibility with WordPress 7.2 RC3.
+* Recognize stable PHP 8.6 hosts for authorized SEO editing and publishing.
+* Refresh PHP 8.2–8.5 security patch requirements following the November 19 releases.
+* Preserve existing chat settings, SEO permissions, session precautions and Windows Brotli checks.
+
 = 1.1.1 =
 * Add authenticated PHP host checks, host-update guidance, and a local gate that pauses SEO writes when runtime requirements are unmet. Chat and monitoring stay available.
 * Disclose the limited PHP/WordPress version and security-configuration fields shared with Dashe.
@@ -147,4 +153,4 @@ Changes to URLs, indexing rules, checkout, prices, inventory, legal pages and th
 
 == PHP host security ==
 
-SEO editing and publishing require a supported PHP branch meeting Dashe’s documented patch requirements. Dashe checks PHP/WordPress versions, OS family, server-level session upload progress, and cURL Brotli support/version over the authenticated SEO connection. No phpinfo or environment secrets are sent. Checks run at connection, on scans and before writes. Old or unverified hosts keep chat and monitoring but cannot receive SEO writes. These checks do not replace host patching or a security audit; vendor backports cannot be automatically verified. See https://www.getdashe.com/privacy and https://www.php.net/archive/2026.php .
+SEO editing and publishing require PHP 8.2.36, 8.3.37, 8.4.28, 8.5.13 or 8.6.0 (or a later stable patch in the same supported branch). PHP 8.6 hosts need Dashe Chat 1.1.2 or later and compatible hosted support. After updating, recheck the host in Dashe → SEO → Settings. Dashe checks PHP/WordPress versions, OS family, server-level session upload progress, and cURL Brotli support/version over the authenticated SEO connection. No phpinfo or environment secrets are sent. Checks run at connection, on scans and before writes. Old or unverified hosts keep chat and monitoring but cannot receive SEO writes. These checks do not replace host patching or a security audit; vendor backports cannot be automatically verified. See https://www.getdashe.com/privacy and https://www.php.net/archive/2026.php .
